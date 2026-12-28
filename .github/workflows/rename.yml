@@ -1,0 +1,18 @@
+name: rename-to-index
+on: push
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file to index.html
+        run: |
+          if [ -f aiwen-you-mo-ni-qi.html ]; then
+            git mv -f aiwen-you-mo-ni-qi.html index.html
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Rename aiwen-you-mo-ni-qi.html to index.html"
+            git push
+          fi
